@@ -24,6 +24,8 @@ const { register } = require("module");
 
 const dbUrl = process.env.ATLASDB_URL;
 const Secret = process.env.SECRET;
+const dns = require("node:dns");
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 main()
   .then(() => {
