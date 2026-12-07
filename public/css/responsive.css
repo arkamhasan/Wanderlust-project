@@ -1,0 +1,163 @@
+/* =====================================================================
+   responsive.css  —  SIRF phone/tablet ke liye.
+   Desktop (768px+) par is file ka koi rule kaam nahi karta, isliye
+   desktop view bilkul pehle jaisa hi rahega.
+   Is file ko boilerplate.ejs mein sabse last (rating.css ke baad) link karo.
+   ===================================================================== */
+
+/* ---------- RATING (sab screens par: desktop + phone) ----------
+   Stars ka layout lock kiya: float/size/gap fix, taaki koi dusri CSS
+   unhe alag-alag ya tedha na kar sake. */
+.starability-slot {
+  min-height: 30px;           /* pehle 60px tha => stars ke neeche faltu gap */
+  margin: 0;
+  max-width: 150px;
+}
+.starability-slot > label {
+  float: left;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+}
+.starability-result {
+  display: block;
+  flex: 0 0 auto;
+  max-width: 150px;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- PHONE (<= 767.98px) ---------- */
+@media (max-width: 767.98px) {
+  /* container ko thoda breathing room */
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* --- fixed offset/col layouts ko phone par full-width karo --- */
+  .row > .offset-2,
+  .row > .offset-3,
+  .alert.offset-3,
+  .card.offset-3 {
+    margin-left: 0;
+  }
+  .row > .col-6.offset-3,
+  .row > .col-8.offset-3,
+  .row > .col-8.offset-2,
+  .alert.col-6.offset-3,
+  .card.col-6.offset-3 {
+    width: 100%;
+  }
+
+  /* --- Navbar --- */
+  .navbar {
+    height: auto;
+    min-height: 5rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .navbar-collapse {
+    padding-bottom: 0.75rem;
+  }
+  .navbar form[role="search"] {
+    width: 100%;
+    margin: 0.5rem 0;
+  }
+  .search-inp {
+    padding: 0.5rem 1rem;
+    min-width: 0;
+  }
+  .nav-link {
+    padding: 0.7rem 0.25rem;
+  }
+
+  /* --- Home: filters (icons ki grid) --- */
+  #filters .filter {
+    flex: 0 0 20%;
+    margin-right: 0;
+    margin-top: 1rem;
+  }
+  #filters .filter p {
+    font-size: 0.72rem;
+    margin-bottom: 0;
+  }
+  #filters .tax-toggle {
+    flex: 1 0 100%;
+    margin: 1rem 0 0;
+    height: auto;
+    padding: 0.75rem 1rem;
+  }
+
+  /* --- Home: cards --- */
+  .listing-link .card-img-top {
+    height: 15rem !important;
+  }
+  .listing-card {
+    margin-bottom: 1.25rem;
+  }
+
+  /* --- Show page --- */
+  .show-img {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+  .btns {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .btns .btn.col-1 {
+    width: auto;
+    margin-left: 0;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .btns .btn.offset-5 {
+    margin-left: 0;
+  }
+  .row > .col-8.offset-3 .card.col-5 {
+    width: 100%;
+    margin-left: 0 !important;
+  }
+  #map {
+    width: 100%;
+    height: 300px;
+  }
+
+  /* --- Forms / Login / Signup --- */
+  h1 {
+    font-size: 1.75rem;
+  }
+  .btn {
+    min-height: 44px;
+  }
+  .form-control {
+    min-height: 44px;
+  }
+  textarea.form-control {
+    min-height: 6rem;
+  }
+  .add-btn,
+  .editbtn {
+    width: 100%;
+  }
+  .btns .editbtn {
+    width: auto;
+  }
+
+  /* --- Footer --- */
+  .f-info {
+    height: auto;
+    min-height: 8rem;
+    padding: 1rem 0;
+    gap: 0.5rem;
+  }
+}
+
+/* ---------- Chhote phone (<= 400px) ---------- */
+@media (max-width: 400px) {
+  #filters .filter {
+    flex-basis: 25%;
+  }
+}
